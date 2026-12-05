@@ -1,5 +1,5 @@
 # STTP-MTM-Dec2026
-Lecture Notes, PPT's and related videos of the Short-term training programme on From Matrices to Models conducted on December 2026.
+Lecture Notes, PPT's and related videos of the Short-term training programme on From Matrices to Models conducted on December 2026 at the Department of Mathematics, Cochin University of Science and Technology, Kochi-22, Keralam, India.
 # From Matrices to Models: Algorithmic Foundations of Neural Networks and Optimization
 
 Short-Term Training Programme · Day 1 · Lecture notes by **Dr. Linu Pinto**
