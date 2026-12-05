@@ -22,3 +22,8 @@ These materials connect linear algebra to neural networks: a system of equations
 - Loss functions: squared, absolute, Huber, log-cosh, cross-entropy
 - Gradient descent as a walk downhill along tangent planes
 - The Taylor series, the gradient and the Hessian
+
+
+## License
+
+© 2026 Dr. Linu Pinto. Licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): you may share and adapt this material with credit, but not for commercial purposes. See [LICENSE](LICENSE).
