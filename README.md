@@ -4,6 +4,8 @@ Lecture Notes, PPT's and related videos of the Short-term training programme on 
 
 Short-Term Training Programme · Day 1–5 · Lecture notes by **Dr. Linu Pinto** and **Dr. Savitha K N**
 
+Day1 - Lecture notes by **Dr. Linu Pinto** 
+
 These materials connect linear algebra to neural networks: a system of equations becomes a neuron, and finding the best weights becomes walking down an error surface.
 
 ## Contents
@@ -23,6 +25,16 @@ These materials connect linear algebra to neural networks: a system of equations
 - Gradient descent as a walk downhill along tangent planes
 - The Taylor series, the gradient and the Hessian
 
+Day 2 - Lecture notes by **Dr. Savitha K N**
+
+
+Day 3 - Lecture notes by **Dr. Linu Pinto** 
+
+
+Day 4 - Lecture notes by **Dr. Savitha K N**
+
+
+Day 5 - Lecture notes by **Dr. Linu Pinto** 
 
 ## License
 
