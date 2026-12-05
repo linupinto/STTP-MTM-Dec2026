@@ -38,4 +38,4 @@ Day 5 - Lecture notes by **Dr. Linu Pinto**
 
 ## License
 
-© 2026 Dr. Linu Pinto. Licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): you may share and adapt this material with credit, but not for commercial purposes. See [LICENSE](LICENSE).
+© 2026 Dr. Linu Pinto and Dr. Savitha K N. Licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): you may share and adapt this material with credit, but not for commercial purposes. See [LICENSE](LICENSE).
