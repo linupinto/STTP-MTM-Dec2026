@@ -41,8 +41,47 @@ These materials connect linear algebra to neural networks: a system of equations
 **Session 4: Activation functions and their gradients**
 - The sigmoid: the plane bent into an S-shaped sheet with outputs in (0, 1); solving with the logit and soft targets
 - The perceptron with and without activation: bounded outputs, saturation of extremes, and why non-linearity makes depth useful
+- Tanh as a zero-centred sigmoid, tanh z = 2σ(2z) − 1
+- ReLU: equations become inequalities, the solution set becomes a ray, and the plane is folded along a line
+- Gradients through the chain rule; subgradients at ReLU's corner
+- Training curves on the bank, and the dying-ReLU problem
+- Merits and demerits of each activation, with common remedies (Leaky ReLU, initialisation, batch normalisation)
+
 ## Day 2 - Lecture notes by **Dr. Savitha K N**
 
+Day 2 builds a complete multilayer perceptron from the neuron of Day 1. Session 5 follows one bank customer through every layer of a small network. Session 6 derives backpropagation, the chain rule that lets the network learn all its weights, first for one sample and then for a batch.
+
+### Contents
+
+| File | Description |
+|---|---|
+| [Session5.pdf](Session5.pdf) | Session 5: neural network architecture: layers, weights, biases and activation functions, explained through one bank customer |
+| [Session6.pdf](Session6.pdf) | Session 6: backpropagation in a multilayer perceptron, for one sample and for a batch of m samples, extended to any depth |
+
+### Topics
+
+**Session 5: Neural network architecture**
+- What a neural network and a multilayer perceptron (MLP) are; learning rules from examples instead of writing them by hand
+- The loan-approval problem: four past customers described by income, existing loan and repayment history
+- A 3–2–1 MLP: input, hidden and output layers, and what each one does
+- The input layer: turning features into numbers, and why inputs are scaled
+- Weights and biases: the naming rule wⱼₖ, weight matrices and their shapes, and the bias as a threshold that shifts the line
+- The hidden layer in matrix form, z⁽¹⁾ = xW⁽¹⁾ + b⁽¹⁾, with each hidden neuron acting as a new feature
+- Activation functions: step, sigmoid, tanh and ReLU, and why without them stacked layers collapse to one linear map
+- The output layer: sigmoid for yes/no, identity for amounts, softmax for several classes
+- The full forward pass for customers A (ŷ = 0.82, approve) and B (ŷ = 0.27, reject); counting parameters
+- How the network learns: random start, loss, gradient descent, and the question of hidden-layer gradients that leads to backpropagation
+
+**Session 6: Backpropagation in an MLP**
+- Regression with a linear output and squared-error loss on a 2–2–1 network
+- Forward pass for one sample with every matrix written out and every shape checked
+- The chain rule as a computational graph: values flow forward, errors flow backward
+- Output delta δZ⁽²⁾ = ŷ − y, gradients δW = (layer input)ᵀ δZ, and hidden deltas δZ⁽¹⁾ = δZ⁽²⁾W⁽²⁾ᵀ ⊙ σ′(Z⁽¹⁾)
+- From one sample to a batch of m samples: why gradients of shared weights sum over rows, and where the 1/m factor goes
+- Going deeper: a 2–2–3–1 network, then the general forward and backward pass for K layers
+- An output activation g adds a single factor g′(Z⁽ᴷ⁾) to the output delta
+- NumPy implementations for one and two hidden layers, checked against finite differences
+- Shape checks and seven tricks for remembering the backward pass
 
 ## Day 3 - Lecture notes by **Dr. Linu Pinto**
 
