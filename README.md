@@ -18,7 +18,7 @@ These materials build neural networks up from linear algebra. A system of equati
 |---|---|---|---|
 | 1 | From Ax = y to the perceptron, gradient descent, activation functions | [Sessions 1–4](notes/day1) | |
 | 2 | Multilayer perceptron and backpropagation | [Sessions 5–6](notes/day2) | |
-| 3 | MLPs in Python: Iris and house prices, in Keras and from scratch | [Line-by-line PDFs](#day-3--lecture-notes-by-dr-linu-pinto) | [Iris (Keras)](code/01_iris_keras), [House prices (Keras)](code/02_house_price_keras), [MLP from scratch (NumPy)](code/03_mlp_from_scratch) |
+| 3 | MLPs in Python: Iris and house prices, in Keras and from scratch | [Line-by-line PDFs](#day-3--lecture-notes-by-dr-linu-pinto) | [Iris (Keras)](code/01_iris_keras), [House prices (Keras and NumPy)](code/02_house_price_keras), [Iris MLP from scratch (NumPy)](code/03_mlp_from_scratch) |
 | 4 | Recurrent neural networks and backpropagation through time | [Sessions 7–8](notes/day4) | |
 | 5 | RNNs in Python: tomorrow's temperature in Kochi, from scratch and in Keras | [Line-by-line PDFs](#day-5--lecture-notes-by-dr-linu-pinto) | [RNN weather (NumPy and Keras)](code/04_rnn_weather) |
 
@@ -31,8 +31,8 @@ These materials build neural networks up from linear algebra. A system of equati
 │   └── day4/   Session_7–8.pdf
 ├── code/
 │   ├── 01_iris_keras/          Day 3: MLP for Iris in Keras            + line-by-line PDF
-│   ├── 02_house_price_keras/   Day 3: regression on house prices       + line-by-line PDF + data
-│   ├── 03_mlp_from_scratch/    Day 3: MLP with backpropagation, NumPy  + line-by-line PDF
+│   ├── 02_house_price_keras/   Day 3: house prices, Keras and NumPy    + line-by-line PDFs + data
+│   ├── 03_mlp_from_scratch/    Day 3: Iris MLP from scratch, NumPy     + line-by-line PDF
 │   └── 04_rnn_weather/         Day 5: RNN, NumPy and Keras             + line-by-line PDFs + data
 ├── requirements.txt
 └── LICENSE
@@ -122,15 +122,16 @@ Day 2 builds a complete multilayer perceptron from the neuron of Day 1. Session 
 
 ## Day 3 · Lecture notes by Dr. Linu Pinto
 
-Day 3 turns the multilayer perceptron of Days 1 and 2 into working Python programs. Each program comes with a PDF that explains it line by line and links every step back to the idea from the lectures: scaling the inputs, weight matrices, activation functions, the loss and gradient descent. Two programs use Keras; the third builds the same kind of network from scratch in NumPy, so nothing is hidden.
+Day 3 turns the multilayer perceptron of Days 1 and 2 into working Python programs. Each program comes with a PDF that explains it line by line and links every step back to the idea from the lectures: scaling the inputs, weight matrices, activation functions, the loss and gradient descent. Each problem is solved twice: once in Keras, and once from scratch in NumPy, so nothing is hidden and the two versions can be compared.
 
 *The Python programs and their line-by-line notes were prepared with the help of [Claude](https://claude.ai) (Anthropic).*
 
 | Program | What it does | Line-by-line notes | Data |
 |---|---|---|---|
-| [iris_simple_keras.py](code/01_iris_keras/iris_simple_keras.py) | Classifies the three Iris species from four flower measurements with a 4–10–3 MLP (ReLU hidden layer, softmax output) | [Iris_MLP_Keras_Line_by_Line.pdf](code/01_iris_keras/Iris_MLP_Keras_Line_by_Line.pdf) | Iris (loaded from scikit-learn) |
-| [house_price_keras.py](code/02_house_price_keras/house_price_keras.py) | Predicts house prices (in lakh) from 10 features with a 10–16–8–1 regression network | [House_Price_Keras_Line_by_Line.pdf](code/02_house_price_keras/House_Price_Keras_Line_by_Line.pdf) | [house_prices.csv](code/02_house_price_keras/house_prices.csv) |
-| [iris_mlp_scratch_sigmoid.py](code/03_mlp_from_scratch/iris_mlp_scratch_sigmoid.py) | The Iris MLP in NumPy only: forward pass, backpropagation and full-batch gradient descent for any number of layers, with one sigmoid output | [MLP_Scratch_Sigmoid_Line_by_Line.pdf](code/03_mlp_from_scratch/MLP_Scratch_Sigmoid_Line_by_Line.pdf) | Iris (loaded from scikit-learn) |
+| [iris_simple_keras.py](code/01_iris_keras/iris_simple_keras.py) | Classifies the three Iris species from four flower measurements with a 4–10–3 MLP (ReLU hidden layer, softmax output) | [Iris_Keras.pdf](code/01_iris_keras/Iris_Keras.pdf) | Iris (loaded from scikit-learn) |
+| [house_price_keras.py](code/02_house_price_keras/house_price_keras.py) | Predicts house prices (in lakh) from 10 features with a 10–16–8–1 regression network | [House_Keras.pdf](code/02_house_price_keras/House_Keras.pdf) | [house_prices.csv](code/02_house_price_keras/house_prices.csv) |
+| [house_mlp_general.py](code/02_house_price_keras/house_mlp_general.py) | The house-price MLP from scratch with pandas and NumPy: any number of sigmoid hidden layers (set in `layer_sizes`), linear output, backpropagation and full-batch gradient descent; reports RMSE, MAE and R² and plots the training loss and predicted vs actual prices | [House_Scratch.pdf](code/02_house_price_keras/House_Scratch.pdf) | [house_prices.csv](code/02_house_price_keras/house_prices.csv) |
+| [iris_mlp_scratch_sigmoid.py](code/03_mlp_from_scratch/iris_mlp_scratch_sigmoid.py) | The Iris MLP in NumPy only: forward pass, backpropagation and full-batch gradient descent for any number of layers, with one sigmoid output | [Iris_Scratch.pdf](code/03_mlp_from_scratch/Iris_Scratch.pdf) | Iris (loaded from scikit-learn) |
 
 ## Day 4 · Lecture notes by Dr. Savitha K N
 
@@ -183,9 +184,9 @@ All the programs from Days 3 and 5 in one place. Every program comes with a PDF 
 
 | Folder | Day | What it does | Line-by-line notes |
 |---|---|---|---|
-| [01_iris_keras](code/01_iris_keras) | 3 | Classifies the three Iris species with a 4–10–3 MLP (ReLU hidden layer, softmax output) in Keras | [PDF](code/01_iris_keras/Iris_MLP_Keras_Line_by_Line.pdf) |
-| [02_house_price_keras](code/02_house_price_keras) | 3 | Predicts house prices (in lakh) from 10 features with a 10–16–8–1 network in Keras | [PDF](code/02_house_price_keras/House_Price_Keras_Line_by_Line.pdf) |
-| [03_mlp_from_scratch](code/03_mlp_from_scratch) | 3 | An MLP for Iris written in NumPy only: forward pass, backpropagation and gradient descent, any number of layers | [PDF](code/03_mlp_from_scratch/MLP_Scratch_Sigmoid_Line_by_Line.pdf) |
+| [01_iris_keras](code/01_iris_keras) | 3 | Classifies the three Iris species with a 4–10–3 MLP (ReLU hidden layer, softmax output) in Keras | [PDF](code/01_iris_keras/Iris_Keras.pdf) |
+| [02_house_price_keras](code/02_house_price_keras) | 3 | Predicts house prices (in lakh) from 10 features: with a 10–16–8–1 network in Keras (`house_price_keras.py`), and from scratch in NumPy with any number of layers (`house_mlp_general.py`) | [Keras PDF](code/02_house_price_keras/House_Keras.pdf), [NumPy PDF](code/02_house_price_keras/House_Scratch.pdf) |
+| [03_mlp_from_scratch](code/03_mlp_from_scratch) | 3 | An MLP for Iris written in NumPy only: forward pass, backpropagation and gradient descent, any number of layers | [PDF](code/03_mlp_from_scratch/Iris_Scratch.pdf) |
 | [04_rnn_weather](code/04_rnn_weather) | 5 | Predicts tomorrow's temperature in Kochi from the last three days, with a vanilla RNN written in NumPy (`rnn_scratch.py`) and the same model in Keras (`rnn_keras.py`) | [NumPy PDF](code/04_rnn_weather/RNN_Scratch.pdf), [Keras PDF](code/04_rnn_weather/RNN_Keras.pdf) |
 
 ### Running the code
@@ -202,7 +203,7 @@ cd code/04_rnn_weather
 python rnn_scratch.py
 ```
 
-The NumPy programs (`03_mlp_from_scratch`, `rnn_scratch.py`) need only NumPy, pandas and scikit-learn. The Keras programs also need TensorFlow. You can also upload a script and its data file to [Google Colab](https://colab.research.google.com/), which has all of these installed already.
+The NumPy programs (`house_mlp_general.py`, `iris_mlp_scratch_sigmoid.py`, `rnn_scratch.py`) need only NumPy, pandas, scikit-learn and matplotlib. The Keras programs also need TensorFlow. You can also upload a script and its data file to [Google Colab](https://colab.research.google.com/), which has all of these installed already.
 
 ---
 
