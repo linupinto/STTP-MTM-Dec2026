@@ -124,6 +124,8 @@ Day 2 builds a complete multilayer perceptron from the neuron of Day 1. Session 
 
 Day 3 turns the multilayer perceptron of Days 1 and 2 into working Python programs. Each program comes with a PDF that explains it line by line and links every step back to the idea from the lectures: scaling the inputs, weight matrices, activation functions, the loss and gradient descent. Two programs use Keras; the third builds the same kind of network from scratch in NumPy, so nothing is hidden.
 
+*The Python programs and their line-by-line notes were prepared with the help of [Claude](https://claude.ai) (Anthropic).*
+
 | Program | What it does | Line-by-line notes | Data |
 |---|---|---|---|
 | [iris_simple_keras.py](code/01_iris_keras/iris_simple_keras.py) | Classifies the three Iris species from four flower measurements with a 4–10–3 MLP (ReLU hidden layer, softmax output) | [Iris_MLP_Keras_Line_by_Line.pdf](code/01_iris_keras/Iris_MLP_Keras_Line_by_Line.pdf) | Iris (loaded from scikit-learn) |
@@ -164,6 +166,8 @@ Day 4 gives the network a memory. Using the weather of the last three days, a sm
 
 Day 5 turns the recurrent network of Day 4 into Python. Both programs predict tomorrow's temperature in Kochi from the temperature and humidity of the last three days, using the same model as Sessions 7 and 8: Aₜ = XₜWₓₕ + Hₜ₋₁Wₕₕ + bₕ, Hₜ = tanh(Aₜ), Ŷ = H_T Wₕᵧ + bᵧ. The first program writes the forward pass and backpropagation through time by hand in NumPy; the second builds the same network with a Keras `SimpleRNN` layer, so the two can be compared number by number.
 
+*The Python programs and their line-by-line notes were prepared with the help of [Claude](https://claude.ai) (Anthropic).*
+
 | Program | What it does | Line-by-line notes | Data |
 |---|---|---|---|
 | [rnn_scratch.py](code/04_rnn_weather/rnn_scratch.py) | A vanilla RNN in NumPy only: forward pass, BPTT and full-batch gradient descent | [RNN_Scratch.pdf](code/04_rnn_weather/RNN_Scratch.pdf) | [kochi_weather.csv](code/04_rnn_weather/kochi_weather.csv) |
@@ -201,6 +205,10 @@ python rnn_scratch.py
 The NumPy programs (`03_mlp_from_scratch`, `rnn_scratch.py`) need only NumPy, pandas and scikit-learn. The Keras programs also need TensorFlow. You can also upload a script and its data file to [Google Colab](https://colab.research.google.com/), which has all of these installed already.
 
 ---
+
+## Acknowledgements
+
+The Python programs in [`code/`](code) (Days 3 and 5) and their line-by-line PDF notes were prepared with the help of [Claude](https://claude.ai), an AI assistant by Anthropic. The authors reviewed the programs and notes and take responsibility for their content.
 
 ## How to cite
 
