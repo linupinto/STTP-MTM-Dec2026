@@ -16,11 +16,11 @@ These materials build neural networks up from linear algebra. A system of equati
 
 | Day | Topic | Lecture notes | Code |
 |---|---|---|---|
-| 1 | From Ax = y to the perceptron, gradient descent, activation functions | [Sessions 1–4](notes/day1) | [Iris (Keras)](code/01_iris_keras), [House prices (Keras)](code/02_house_price_keras) |
-| 2 | Multilayer perceptron and backpropagation | [Sessions 5–6](notes/day2) | [MLP from scratch (NumPy)](code/03_mlp_from_scratch) |
-| 3 | *Notes to be added* | | |
-| 4 | Recurrent neural networks and backpropagation through time | [Sessions 7–8](notes/day4) | [RNN for tomorrow's temperature (NumPy and Keras)](code/04_rnn_weather) |
-| 5 | *Notes to be added* | | |
+| 1 | From Ax = y to the perceptron, gradient descent, activation functions | [Sessions 1–4](notes/day1) | |
+| 2 | Multilayer perceptron and backpropagation | [Sessions 5–6](notes/day2) | |
+| 3 | MLPs in Python: Iris and house prices, in Keras and from scratch | [Line-by-line PDFs](#day-3--lecture-notes-by-dr-linu-pinto) | [Iris (Keras)](code/01_iris_keras), [House prices (Keras)](code/02_house_price_keras), [MLP from scratch (NumPy)](code/03_mlp_from_scratch) |
+| 4 | Recurrent neural networks and backpropagation through time | [Sessions 7–8](notes/day4) | |
+| 5 | RNNs in Python: tomorrow's temperature in Kochi, from scratch and in Keras | [Line-by-line PDFs](#day-5--lecture-notes-by-dr-linu-pinto) | [RNN weather (NumPy and Keras)](code/04_rnn_weather) |
 
 ## Repository layout
 
@@ -30,10 +30,10 @@ These materials build neural networks up from linear algebra. A system of equati
 │   ├── day2/   Session_5–6.pdf
 │   └── day4/   Session_7–8.pdf
 ├── code/
-│   ├── 01_iris_keras/          MLP for Iris in Keras            + line-by-line PDF
-│   ├── 02_house_price_keras/   regression on house prices       + line-by-line PDF + data
-│   ├── 03_mlp_from_scratch/    MLP with backpropagation, NumPy  + line-by-line PDF
-│   └── 04_rnn_weather/         RNN, NumPy and Keras             + line-by-line PDFs + data
+│   ├── 01_iris_keras/          Day 3: MLP for Iris in Keras            + line-by-line PDF
+│   ├── 02_house_price_keras/   Day 3: regression on house prices       + line-by-line PDF + data
+│   ├── 03_mlp_from_scratch/    Day 3: MLP with backpropagation, NumPy  + line-by-line PDF
+│   └── 04_rnn_weather/         Day 5: RNN, NumPy and Keras             + line-by-line PDFs + data
 ├── requirements.txt
 └── LICENSE
 ```
@@ -122,7 +122,13 @@ Day 2 builds a complete multilayer perceptron from the neuron of Day 1. Session 
 
 ## Day 3 · Lecture notes by Dr. Linu Pinto
 
-*Notes to be added.*
+Day 3 turns the multilayer perceptron of Days 1 and 2 into working Python programs. Each program comes with a PDF that explains it line by line and links every step back to the idea from the lectures: scaling the inputs, weight matrices, activation functions, the loss and gradient descent. Two programs use Keras; the third builds the same kind of network from scratch in NumPy, so nothing is hidden.
+
+| Program | What it does | Line-by-line notes | Data |
+|---|---|---|---|
+| [iris_simple_keras.py](code/01_iris_keras/iris_simple_keras.py) | Classifies the three Iris species from four flower measurements with a 4–10–3 MLP (ReLU hidden layer, softmax output) | [Iris_MLP_Keras_Line_by_Line.pdf](code/01_iris_keras/Iris_MLP_Keras_Line_by_Line.pdf) | Iris (loaded from scikit-learn) |
+| [house_price_keras.py](code/02_house_price_keras/house_price_keras.py) | Predicts house prices (in lakh) from 10 features with a 10–16–8–1 regression network | [House_Price_Keras_Line_by_Line.pdf](code/02_house_price_keras/House_Price_Keras_Line_by_Line.pdf) | [house_prices.csv](code/02_house_price_keras/house_prices.csv) |
+| [iris_mlp_scratch_sigmoid.py](code/03_mlp_from_scratch/iris_mlp_scratch_sigmoid.py) | The Iris MLP in NumPy only: forward pass, backpropagation and full-batch gradient descent for any number of layers, with one sigmoid output | [MLP_Scratch_Sigmoid_Line_by_Line.pdf](code/03_mlp_from_scratch/MLP_Scratch_Sigmoid_Line_by_Line.pdf) | Iris (loaded from scikit-learn) |
 
 ## Day 4 · Lecture notes by Dr. Savitha K N
 
@@ -156,20 +162,27 @@ Day 4 gives the network a memory. Using the weather of the last three days, a sm
 
 ## Day 5 · Lecture notes by Dr. Linu Pinto
 
-*Notes to be added.*
+Day 5 turns the recurrent network of Day 4 into Python. Both programs predict tomorrow's temperature in Kochi from the temperature and humidity of the last three days, using the same model as Sessions 7 and 8: Aₜ = XₜWₓₕ + Hₜ₋₁Wₕₕ + bₕ, Hₜ = tanh(Aₜ), Ŷ = H_T Wₕᵧ + bᵧ. The first program writes the forward pass and backpropagation through time by hand in NumPy; the second builds the same network with a Keras `SimpleRNN` layer, so the two can be compared number by number.
+
+| Program | What it does | Line-by-line notes | Data |
+|---|---|---|---|
+| [rnn_scratch.py](code/04_rnn_weather/rnn_scratch.py) | A vanilla RNN in NumPy only: forward pass, BPTT and full-batch gradient descent | [RNN_Scratch.pdf](code/04_rnn_weather/RNN_Scratch.pdf) | [kochi_weather.csv](code/04_rnn_weather/kochi_weather.csv) |
+| [rnn_keras.py](code/04_rnn_weather/rnn_keras.py) | The same RNN in TensorFlow / Keras: `SimpleRNN(2, "tanh")` followed by `Dense(1)`, 13 parameters | [RNN_Keras.pdf](code/04_rnn_weather/RNN_Keras.pdf) | [kochi_weather.csv](code/04_rnn_weather/kochi_weather.csv) |
+
+`kochi_weather.csv` holds daily temperature (°C) and humidity (%) for Kochi.
 
 ---
 
 ## Code
 
-Every program comes with a PDF that walks through it line by line and links each step back to the lecture where the idea was introduced.
+All the programs from Days 3 and 5 in one place. Every program comes with a PDF that walks through it line by line and links each step back to the lecture where the idea was introduced.
 
-| Folder | What it does | Line-by-line notes |
-|---|---|---|
-| [01_iris_keras](code/01_iris_keras) | Classifies the three Iris species with a 4–10–3 MLP (ReLU hidden layer, softmax output) in Keras | [PDF](code/01_iris_keras/Iris_MLP_Keras_Line_by_Line.pdf) |
-| [02_house_price_keras](code/02_house_price_keras) | Predicts house prices (in lakh) from 10 features with a 10–16–8–1 network in Keras | [PDF](code/02_house_price_keras/House_Price_Keras_Line_by_Line.pdf) |
-| [03_mlp_from_scratch](code/03_mlp_from_scratch) | An MLP for Iris written in NumPy only: forward pass, backpropagation and gradient descent, any number of layers | [PDF](code/03_mlp_from_scratch/MLP_Scratch_Sigmoid_Line_by_Line.pdf) |
-| [04_rnn_weather](code/04_rnn_weather) | Predicts tomorrow's temperature in Kochi from the last three days, with a vanilla RNN written in NumPy (`rnn_scratch.py`) and the same model in Keras (`rnn_keras.py`) | [NumPy PDF](code/04_rnn_weather/RNN_Scratch.pdf), [Keras PDF](code/04_rnn_weather/RNN_Keras.pdf) |
+| Folder | Day | What it does | Line-by-line notes |
+|---|---|---|---|
+| [01_iris_keras](code/01_iris_keras) | 3 | Classifies the three Iris species with a 4–10–3 MLP (ReLU hidden layer, softmax output) in Keras | [PDF](code/01_iris_keras/Iris_MLP_Keras_Line_by_Line.pdf) |
+| [02_house_price_keras](code/02_house_price_keras) | 3 | Predicts house prices (in lakh) from 10 features with a 10–16–8–1 network in Keras | [PDF](code/02_house_price_keras/House_Price_Keras_Line_by_Line.pdf) |
+| [03_mlp_from_scratch](code/03_mlp_from_scratch) | 3 | An MLP for Iris written in NumPy only: forward pass, backpropagation and gradient descent, any number of layers | [PDF](code/03_mlp_from_scratch/MLP_Scratch_Sigmoid_Line_by_Line.pdf) |
+| [04_rnn_weather](code/04_rnn_weather) | 5 | Predicts tomorrow's temperature in Kochi from the last three days, with a vanilla RNN written in NumPy (`rnn_scratch.py`) and the same model in Keras (`rnn_keras.py`) | [NumPy PDF](code/04_rnn_weather/RNN_Scratch.pdf), [Keras PDF](code/04_rnn_weather/RNN_Keras.pdf) |
 
 ### Running the code
 
